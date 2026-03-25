@@ -1,3 +1,3 @@
 # Cursor-Projects
-My First Github Repo
+My First Github Repo.
 Author - Dharmesh Pathak
