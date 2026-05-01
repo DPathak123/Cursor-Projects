@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Health Coach</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="header">
+      <div class="logo" aria-hidden="true">
+        <span class="logo-icon">◆</span>
+      </div>
+      <div class="header-text">
+        <h1>AI Health Coach</h1>
+        <p class="tagline">Your friendly gym advisor — safe, practical, motivating</p>
+      </div>
+    </header>
+
+    <!-- Welcome -->
+    <section class="panel welcome-panel" id="welcomePanel" hidden>
+      <p class="lead">
+        I am here to help you move toward your goals with <strong>actionable</strong> habits — not hype.
+        First, tell me what you want to achieve.
+      </p>
+      <button type="button" class="btn btn-primary" id="btnStart">Let’s set your goal</button>
+    </section>
+
+    <!-- Goal selection -->
+    <section class="panel goal-panel" id="goalPanel" hidden>
+      <h2>What do you want to achieve?</h2>
+      <p class="hint">Pick the closest match — you can refine it in chat.</p>
+      <div class="goal-grid" id="goalGrid" role="group" aria-label="Fitness goals"></div>
+      <div class="custom-goal" id="customGoalWrap" hidden>
+        <label for="customGoal">Describe your goal in your own words</label>
+        <textarea id="customGoal" rows="3" placeholder="e.g. Feel stronger for hiking, fix posture at a desk job…"></textarea>
+      </div>
+      <div class="actions">
+        <button type="button" class="btn btn-ghost" id="btnBackWelcome">Back</button>
+        <button type="button" class="btn btn-primary" id="btnBeginChat" disabled>Start coaching</button>
+      </div>
+    </section>
+
+    <!-- Chat -->
+    <section class="panel chat-panel" id="chatPanel" hidden>
+      <div class="chat-meta">
+        <span class="pill" id="goalPill"></span>
+        <button type="button" class="btn-link" id="btnChangeGoal">Change goal</button>
+      </div>
+      <div class="messages" id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      <form class="composer" id="composer" autocomplete="off">
+        <label for="userInput" class="sr-only">Your message</label>
+        <textarea id="userInput" rows="1" placeholder="Ask about workouts, food, recovery, motivation…" required></textarea>
+        <button type="submit" class="btn btn-send" id="btnSend" aria-label="Send message">Send</button>
+      </form>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
